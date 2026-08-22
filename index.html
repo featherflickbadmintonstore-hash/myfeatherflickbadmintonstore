@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feather Flick Badminton Store | Bengaluru</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --scout-green: #007A33; /* Girl Scout Green */
+            --bg-black: #050505;
+            --bg-dark: #121212;
+            --text-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* Reusable Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .icon {
+            color: var(--scout-green);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--scout-green);
+            color: var(--text-white);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #005c26;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--scout-green);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--scout-green);
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--bg-black) 60%, var(--scout-green) 100%);
+            padding: 20px 0;
+            border-bottom: 2px solid var(--scout-green);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            background: var(--scout-green);
+            padding: 5px 12px;
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle, var(--bg-dark) 0%, var(--bg-black) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p.location {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--scout-green);
+        }
+
+        .hero-stats {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--scout-green);
+        }
+
+        /* Stock Section */
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .stock-card {
+            background-color: var(--bg-dark);
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--scout-green);
+            text-align: center;
+        }
+
+        .stock-image {
+            width: 100%;
+            height: 150px;
+            background-color: #222;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(to right, var(--bg-black), var(--scout-green));
+            padding: 60px 20px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background-color: var(--scout-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--bg-dark);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media(max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--scout-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span>F</span> FEATHER FLICK Badminton store
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <p class="location"><i class="fa-solid fa-location-dot"></i> <strong>Electronic City Phase II · Bengaluru</strong></p>
+            <h1>Your game.<br>Our court.</h1>
+            <p>Bengaluru's go-to badminton store for players who care about their gear. Premium rackets, shoes, apparel and accessories — all under one roof.</p>
+            
+            <a href="#stock" class="btn">Explore the Shop</a>
+            <a href="#visit" class="btn btn-outline">Visit Our Store</a>
+            
+            <div class="hero-stats">
+                7+ Top brands
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Stock Section -->
+    <section id="stock" class="container">
+        <h2 class="section-title">What we stock</h2>
+        <p class="section-subtitle">Everything for the court. Browse our in-store collection. Come try, feel, and compare — we'll help you pick what suits your game.</p>
+        
+        <div class="stock-grid">
+            <div class="stock-card">
+                <div class="stock-image">[Colourful Rackets Image Placeholder]</div>
+                <h3>Rackets</h3>
+                <p>Yonex, Li-Ning, Victor, Apacs, Hundred — pro to beginner.</p>
+            </div>
+            <div class="stock-card">
+                <div class="stock-image">[Colourful Shoes Image Placeholder]</div>
+                <h3>Court Shoes</h3>
+                <p>Non-marking soles, all sizes in stock.</p>
+            </div>
+            <div class="stock-card">
+                <div class="stock-image">[Colourful Apparel Image Placeholder]</div>
+                <h3>Apparel</h3>
+                <p>Tracksuits, Jerseys, shorts & training wear.</p>
+            </div>
+            <div class="stock-card">
+                <div class="stock-image">[Colourful Accessories Image Placeholder]</div>
+                <h3>Accessories</h3>
+                <p>Shuttles, grips, bags, strings & more.</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: #aaa;">Plus badminton nets, posts, and other sports goods. Ask in-store.</p>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: left;">About Us</h2>
+            <h3>Founded by players, for players</h3>
+            <p>Feather Flick was started by three brothers who live and breathe badminton. Khasim and Noor have competed at national-level tournaments, and together with Abdul's guidance and mentorship, they built a store that serves Bengaluru's badminton community the way they always wished one would.</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4>Abdul S</h4>
+                        <p style="color: var(--scout-green); font-size: 0.9rem; font-weight: bold;">FOUNDER & MENTOR</p>
+                        <p style="font-size: 0.9rem;">The guiding force behind Feather Flick — bringing experience, vision, and steady leadership to the team.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">K</div>
+                    <div>
+                        <h4>Khasim M</h4>
+                        <p style="color: var(--scout-green); font-size: 0.9rem; font-weight: bold;">Co-founder & National Player</p>
+                        <p style="font-size: 0.9rem;">National tournament player passionate about helping fellow players find gear that truly elevates their game.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">N</div>
+                    <div>
+                        <h4>Noor M</h4>
+                        <p style="color: var(--scout-green); font-size: 0.9rem; font-weight: bold;">Co-founder & National Player</p>
+                        <p style="font-size: 0.9rem;">A national-level competitor whose love for the game shapes every product we stock and every piece of advice we give.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Feather Flick Section -->
+    <section class="container">
+        <h2 class="section-title">Why Feather Flick</h2>
+        <p class="section-subtitle">Built for serious players</p>
+        
+        <div class="features">
+            <div>
+                <i class="fa-solid fa-medal icon"></i>
+                <h3>Authentic Gear</h3>
+                <p>100% genuine products from trusted brands.</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-cog icon"></i>
+                <h3>Stringing Service</h3>
+                <p>Professional racket stringing on-site.</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-comments icon"></i>
+                <h3>Expert Advice</h3>
+                <p>Players helping players pick the right gear.</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-tags icon"></i>
+                <h3>Club Discounts</h3>
+                <p>Bulk pricing for clubs, schools & academies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Store Section -->
+    <section id="visit" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Visit the store</h2>
+            <p class="section-subtitle" style="color: #fff;">Come play with us. We're a physical store — no online ordering. Drop by to try gear, get expert advice, and meet fellow National players from the Bengaluru badminton community.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>
+                        <i class="fa-solid fa-map-location-dot icon"></i>
+                        <span><strong>Address:</strong><br>FeatherFlick Badminton Store, Naidu Layout Main Rd, Naidu Layout, Shanthipura, Phase II, Electronic City, Bhovi Palya, Bengaluru, Karnataka 560100, India</span>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-phone icon"></i>
+                        <span><strong>Call:</strong><br>+91 89519 72564 <br> +91 80-4757 4146</span>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-envelope icon"></i>
+                        <span><strong>Email:</strong><br>info@featherflick.in</span>
+                    </p>
+                    
+                    <a href="https://maps.google.com/?q=FeatherFlick+Badminton+Store+Electronic+City" target="_blank" class="btn"><i class="fa-solid fa-directions"></i> Get Directions</a>
+                </div>
+                
+                <div class="map-container">
+                    <!-- Embed Google Map - Using a generic embed for Electronic City Phase II as placeholder. Replace src with exact embed link from Google Maps -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.313411703666!2d77.665!3d12.835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDUwJzA2LjAiTiA3N8KwMzknNTQuMCJF!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & Footer -->
+    <section class="container" style="text-align: center;">
+        <h2>Ready to upgrade your game?</h2>
+        <p>Walk in any day of the week. Bring your current racket — we'll help you find your next one.</p>
+        <a href="tel:+918951972564" class="btn">Call the Store</a>
+        <a href="mailto:info@featherflick.in" class="btn btn-outline">Email Us</a>
+    </section>
+
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 10px;">
+            <span>F</span> FEATHER FLICK Badminton store
+        </div>
+        <p style="color: #666; font-size: 0.9rem;">&copy; 2026 Feather Flick Badminton Store · Electronic City Phase II, Bengaluru</p>
+    </footer>
+
+</body>
+</html>
